@@ -116,6 +116,11 @@ local function get_startup_apps(file_path)
                 cmd = cmd:gsub("%$HOME", home)
                 cmd = cmd:gsub("%$scriptsDir", scriptsDir)
                 cmd = cmd:gsub("%$UserScripts", userScriptsDir)
+                -- Translate legacy hyprctl dispatch workspace commands to Lua dispatch
+                if cmd:match("^hyprctl dispatch workspace%s+(%d+)$") then
+                    local ws = cmd:match("^hyprctl dispatch workspace%s+(%d+)$")
+                    cmd = "hyprctl dispatch 'hl.dsp.focus({ workspace = " .. ws .. " })'"
+                end
                 table.insert(cmds, cmd)
             end
         end

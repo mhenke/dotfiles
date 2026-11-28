@@ -6,7 +6,7 @@ modelRoles:
   oracle: commandcode/gpt-6.1-sol
   skeptic: commandcode/claude-sonnet-5-5
   web: web/exa
-  default: openai-codex/gpt-6.1-sol:max
+  default: nvidia/moonshotai/kimi-k3.1-pro:max
 disabledProviders:
   - llama.cpp
   - lm-studio
@@ -93,3 +93,5 @@ tui:
   titleSpinner: line
 update:
   auto: true
+codexResets:
+  autoRedeem5h: "yes"

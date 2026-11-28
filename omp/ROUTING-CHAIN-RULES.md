@@ -2,7 +2,7 @@
 
 Chain design for the OMOS `subscription` and `balanced` presets and their council seats.
 
-**Source of truth is the preset file**, `opencode/.config/opencode/oh-my-opencode-slim.jsonc`; the live `~/.config/opencode` copy is a symlink into this repo. There is no routing server — OmniRoute was removed 2026-11-14 — so chains are edited in that file and checked with `opencode reload`, then `opencode api GET /api/agent`.
+**Source of truth is the preset file**, `opencode/.config/opencode/oh-my-opencode-slim.jsonc`; the live `~/.config/opencode` copy is a symlink into this repo. **Nothing in these chains routes through a server** — OmniRoute was removed from the opencode config 2026-11-14 and not re-added — so chains are edited in that file and checked with `opencode reload`, then `opencode api GET /api/agent`. OmniRoute itself was reinstalled 2026-11-20 as a standalone gateway, launched by `exec-once` in `hypr/…/Startup_Apps.conf`; it serves `127.0.0.1:20128` and no opencode/omp config points at it.
 
 ## The pool and the cap
 
@@ -163,11 +163,11 @@ opencode api GET /api/agent \
 
 A schema pass proves nothing: it validates whether or not the agent is built, and says nothing about wiring.
 
-### `archon`
+### `principal`
 
-The escalation tier, off the roster and invoked only with `@archon`: `github-copilot/claude-opus-5.5` → `openai/gpt-6-astra` → `commandcode/z-ai/glm-5.3-flash` → `opencode/gpt-6-luna`, all at `high`.
+The last-resort technical authority, off the roster and invoked only with `@principal`. Call it in for one high-leverage decision cheaper specialists could not settle, then return control to the cheaper orchestrator. Oracle remains the advisor; capybearista/arbiter remains the merge reviewer; implementation specialists handle first-pass builds.
 
-It exists because a frontier model left pinned as the session default spends the pool on ordinary turns. Measured 2026-11-15: Opus on orchestrator was 7.7% of its calls but **6,746 credits, 34% of the monthly pool**. The same model, reached on purpose for a decision that smaller agents could not settle, is worth that price; idling on it is not. Astra takes the OpenAI slot as the highest tier there, noting `gpt-6.1-sol` has the larger context (628k against 400k) when length matters more than depth.
+It exists because a frontier model left pinned as the session default spends the pool on ordinary turns. Measured 2026-11-15: Opus on orchestrator was 7.7% of its calls but **6,746 credits, 34% of the monthly pool**. The same model, reached on purpose for a decision that smaller agents could not settle, is worth that price; idling on it is not. Model selection remains in the preset file.
 
 ## Council
 
