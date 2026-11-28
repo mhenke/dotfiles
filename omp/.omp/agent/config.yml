@@ -6,7 +6,7 @@ modelRoles:
   oracle: commandcode/gpt-6.1-sol
   skeptic: commandcode/claude-sonnet-5-5
   web: web/exa
-  default: nvidia/moonshotai/kimi-k3.1-pro:max
+  default: nvidia/moonshotai/kimi-k3.1-pro
 disabledProviders:
   - llama.cpp
   - lm-studio
