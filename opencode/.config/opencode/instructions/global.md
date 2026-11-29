@@ -72,7 +72,6 @@ For every non-trivial task:
 5. Verify the result.
 6. Report concisely.
 
-For multi-step work use `using-superpowers` skill, briefly state the plan before execution.
 
 When possible, define measurable success criteria before implementation.
 
@@ -123,7 +122,6 @@ Treat context as a limited resource.
 - Use `impeccable` when designing, reviewing, polishing, or improving frontend interfaces and user experience.
 - Use `ponytail` when instructing your AI agent to write the leanest, most minimal code possible by thinking like a lazy senior developer.
   - `ponytail` is already active through plugin injection.
-- Use `using-superpowers` when turbocharging your agent to tackle complex, multi-step tasks by utilizing specialized architectural libraries and pre-resolved design patterns.
 - Use `using-git-worktrees` when starting feature work that needs isolation from the current workspace or before executing implementation plans — ensures an isolated workspace exists via native tools or git worktree fallback.
 
 ---
