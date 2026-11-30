@@ -1,7 +1,7 @@
 {
   "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
   "compactSidebar": true,
-  "preset": "subscription",
+  "preset": "opencode-zen-free",
   "disabled_agents": [],
   "image_routing": "auto",
   "autoUpdate": true,
@@ -12,9 +12,6 @@
   },
   "scoringEngineVersion": "v2",
   "agents": {
-    "orchestrator": {
-      "subagents": ["explorer", "oracle", "designer", "fixer", "observer", "council"]
-    },
     "principal": {
       "model": [
         {"id": "github-copilot/claude-opus-5.5", "variant": "high"},
@@ -195,32 +192,79 @@
       "orchestrator": {
         "model": [
           "opencode/beam-free",
+          "opencode/hy4-flash-free",
+          {"id": "opencode/seaglass-alpha-free", "variant": "high"},
+          {"id": "opencode/iceman-free", "variant": "high"},
           "opencode/big-pickle"
         ],
-        "temperature": 0.4
+        "temperature": 0.4,
+        "skills": ["*"],
+        "mcps": ["*", "!context7"]
+      },
+      "oracle": {
+        "model": [
+          {"id": "opencode/seaglass-alpha-free", "variant": "high"},
+          {"id": "opencode/iceman-free", "variant": "high"},
+          "opencode/beam-free"
+        ],
+        "skills": ["simplify"],
+        "mcps": []
       },
       "explorer": {
-        "model": "opencode/mimo-v2.6-flash-free",
-        "temperature": 0.2
+        "model": [
+          "opencode/nemotron-3.5-lightning-free",
+          "opencode/hy4-flash-free",
+          "opencode/flint-40b-free"
+        ],
+        "temperature": 0.2,
+        "skills": [],
+        "mcps": []
       },
       "designer": {
-        "model": "opencode/mimo-v2.6-flash-free",
-        "temperature": 0.3
+        "model": [
+          "opencode/nemotron-3.5-super-vl-free",
+          "opencode/seaglass-alpha-free",
+          "opencode/iceman-free"
+        ],
+        "temperature": 0.3,
+        "skills": [],
+        "mcps": []
       },
       "fixer": {
-        "model": "opencode/mimo-v2.6-flash-free",
-        "temperature": 0.2
+        "model": [
+          "opencode/nemotron-3.5-lightning-free",
+          {"id": "opencode/deepseek-v4.1-flash-free", "variant": "low"},
+          "opencode/flint-40b-free",
+          "opencode/mimo-v2.6-flash-free"
+        ],
+        "temperature": 0.2,
+        "skills": [],
+        "mcps": []
       },
       "observer": {
-        "model": "opencode/mimo-v2.6-flash-free",
-        "temperature": 0.2
+        "model": [
+          "opencode/hy4-flash-free",
+          "opencode/flint-40b-free",
+          "opencode/mimo-v2.6-flash-free",
+          "opencode/deepseek-v4.1-flash-free"
+        ],
+        "temperature": 0.2,
+        "skills": [],
+        "mcps": []
       },
       "council": {
-        "model": "opencode/mimo-v2.6-flash-free"
+        "model": [
+          {"id": "opencode/seaglass-alpha-free", "variant": "high"},
+          {"id": "opencode/iceman-free", "variant": "high"},
+          {"id": "opencode/beam-free", "variant": "high"},
+          "opencode/big-pickle"
+        ]
       },
       "skeptic": {
         "model": [
-          "opencode/big-pickle"
+          {"id": "opencode/seaglass-alpha-free", "variant": "high"},
+          {"id": "opencode/iceman-free", "variant": "high"},
+          "opencode/beam-free"
         ]
       }
     },
@@ -639,9 +683,32 @@
           ],
           "fallback_models": []
         }
+      },
+      "opencode-zen-free": {
+        "alpha": {
+          "model": [
+            {"id": "opencode/seaglass-alpha-free", "variant": "high"},
+            "opencode/beam-free"
+          ],
+          "fallback_models": []
+        },
+        "beta": {
+          "model": [
+            {"id": "opencode/iceman-free", "variant": "high"},
+            "opencode/big-pickle"
+          ],
+          "fallback_models": []
+        },
+        "gamma": {
+          "model": [
+            "opencode/nemotron-3.5-lightning-free",
+            "opencode/hy4-flash-free"
+          ],
+          "fallback_models": []
+        }
       }
     },
-    "default_preset": "subscription"
+    "default_preset": "opencode-zen-free"
   },
   "websearch": {
     "provider": "exa"
