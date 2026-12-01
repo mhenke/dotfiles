@@ -6,7 +6,6 @@ modelRoles:
   oracle: commandcode/gpt-6.1-sol
   skeptic: commandcode/claude-sonnet-5-5
   web: web/exa
-  default: deepseek/deepseek-v4-flash:max
 disabledProviders:
   - llama.cpp
   - lm-studio
